@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#160914">
+  <title>For Someone Special ❤️</title>
+  <style>
+    :root {
+      --pink: #ff78ad;
+      --soft-pink: #ffc0d8;
+      --deep: #160914;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 42px 16px 56px;
+      overflow-x: hidden;
+      color: #fff;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      text-align: center;
+      background:
+        radial-gradient(ellipse at 50% 38%, #3b1830 0%, #21101f 38%, var(--deep) 78%);
+    }
+
+    .page {
+      position: relative;
+      z-index: 1;
+      width: min(100%, 980px);
+      margin: 0 auto;
+    }
+
+    h1 {
+      margin: 0;
+      color: #ff91bd;
+      font-size: clamp(30px, 5vw, 48px);
+      font-weight: 700;
+      letter-spacing: .3px;
+      text-shadow: 0 0 12px #ff398b, 0 0 32px #ff398b77;
+      animation: titleGlow 2.5s ease-in-out infinite alternate;
+    }
+
+    .subtitle {
+      margin: 12px 0 0;
+      color: #f8cddd;
+      font-size: clamp(14px, 2vw, 17px);
+    }
+
+    .heart-wrap {
+      width: min(94vw, 790px);
+      margin: 22px auto 10px;
+      position: relative;
+      filter: drop-shadow(0 0 15px #ff398b30);
+    }
+
+    #loveHeart {
+      display: block;
+      width: 100%;
+      height: auto;
+      overflow: visible;
+      touch-action: pan-y;
+    }
+
+    .message {
+      margin: 8px auto 0;
+      color: #ffe0eb;
+      font-size: clamp(15px, 2.2vw, 18px);
+      line-height: 1.9;
+    }
+
+    .timer-section {
+      width: min(100%, 760px);
+      margin: 38px auto 0;
+    }
+
+    .timer-heading {
+      margin: 0 0 20px;
+      color: #ff9fc4;
+      font-size: clamp(23px, 4vw, 30px);
+      text-shadow: 0 0 15px #ff277c77;
+    }
+
+    .timer-container {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .timer-card {
+      min-width: 0;
+      padding: 23px 15px 20px;
+      border: 1px solid #ff78ad66;
+      border-radius: 20px;
+      background: linear-gradient(145deg, #54203eaa, #241020bb);
+      box-shadow: 0 0 25px #ff277c20, inset 0 0 20px #ff8db20b;
+      backdrop-filter: blur(10px);
+      transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+    }
+
+    .timer-card:hover {
+      transform: translateY(-5px);
+      border-color: #ff9fc4;
+      box-shadow: 0 0 30px #ff277c55;
+    }
+
+    .timer-icon { font-size: 29px; margin-bottom: 8px; }
+
+    .timer-card h3 {
+      margin: 0 0 7px;
+      color: #ffd0e1;
+      font-size: 17px;
+      font-weight: 600;
+    }
+
+    .timer-date {
+      margin: 0 0 18px;
+      color: #ff9fc4;
+      font-size: 13px;
+    }
+
+    .timer-numbers {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 7px;
+    }
+
+    .time-unit {
+      min-width: 0;
+      padding: 10px 3px 8px;
+      border-radius: 10px;
+      background: #ff6b9d18;
+      border: 1px solid #ff9fc41c;
+    }
+
+    .time-unit strong {
+      display: block;
+      color: #fff;
+      font-size: clamp(18px, 3vw, 27px);
+      font-variant-numeric: tabular-nums;
+      text-shadow: 0 0 10px #ff4b91;
+    }
+
+    .time-unit span {
+      display: block;
+      margin-top: 3px;
+      color: #ffc0d8;
+      font-size: 10px;
+      letter-spacing: .2px;
+    }
+
+    .timer-footer {
+      margin: 20px 0 0;
+      color: #ffc3d9;
+      font-size: 14px;
+    }
+
+    .surprise-button {
+      display: inline-block;
+      margin: 28px auto 0;
+      padding: 13px 28px;
+      border: 1px solid #ffb0cd;
+      border-radius: 999px;
+      color: white;
+      background: linear-gradient(110deg, #df286f, #ff6ca2);
+      box-shadow: 0 0 22px #ff277c55;
+      font: inherit;
+      font-size: 16px;
+      cursor: pointer;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+    .surprise-button:hover {
+      transform: scale(1.06);
+      box-shadow: 0 0 34px #ff277c99;
+    }
+
+    #surprise {
+      display: none;
+      margin: 22px auto 0;
+      color: #ffafd0;
+      font-size: clamp(22px, 4vw, 29px);
+      line-height: 1.7;
+      text-shadow: 0 0 18px #ff398b;
+      animation: titleGlow 1.7s ease-in-out infinite alternate;
+    }
+
+    .particle {
+      position: fixed;
+      bottom: -35px;
+      z-index: 0;
+      color: #ff78ad;
+      opacity: 0;
+      pointer-events: none;
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes titleGlow {
+      from { text-shadow: 0 0 9px #ff398b66; }
+      to { text-shadow: 0 0 17px #ff398b, 0 0 35px #ff398b77; }
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) rotate(0); opacity: 0; }
+      18% { opacity: .55; }
+      82% { opacity: .45; }
+      100% { transform: translateY(-115vh) rotate(330deg); opacity: 0; }
+    }
+
+    @media (max-width: 600px) {
+      body { padding: 32px 12px 42px; }
+      .heart-wrap { width: 100%; margin-top: 24px; }
+      .timer-container { grid-template-columns: 1fr; gap: 13px; }
+      .timer-card { padding: 20px 12px; }
+      .timer-numbers { gap: 5px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header>
+      <h1>For Someone Special ❤️</h1>
+      <p class="subtitle">A thousand languages, one feeling...</p>
+    </header>
+
+    <div class="heart-wrap">
+      <canvas id="loveHeart" width="900" height="690"
+              aria-label="A heart filled with I love you in many languages"></canvas>
+    </div>
+
+    <p class="message">
+      No matter which language I speak,<br>
+      my heart will always say the same thing. ❤️
+    </p>
+
+    <section class="timer-section" aria-label="Our relationship milestones">
+      <h2 class="timer-heading">❤️ Our Little Forever ❤️</h2>
+
+      <div class="timer-container">
+        <article class="timer-card">
+          <div class="timer-icon">🌸</div>
+          <h3>The Day We First Met</h3>
+          <p class="timer-date">20 November 2025</p>
+          <div class="timer-numbers" id="meetingTimer" aria-live="off">
+            <div class="time-unit"><strong>0</strong><span>Days</span></div>
+            <div class="time-unit"><strong>00</strong><span>Hours</span></div>
+            <div class="time-unit"><strong>00</strong><span>Minutes</span></div>
+            <div class="time-unit"><strong>00</strong><span>Seconds</span></div>
+          </div>
+        </article>
+
+        <article class="timer-card">
+          <div class="timer-icon">💗</div>
+          <h3>The Day We Became Us</h3>
+          <p class="timer-date">1 October 2026</p>
+          <div class="timer-numbers" id="datingTimer" aria-live="off">
+            <div class="time-unit"><strong>0</strong><span>Days</span></div>
+            <div class="time-unit"><strong>00</strong><span>Hours</span></div>
+            <div class="time-unit"><strong>00</strong><span>Minutes</span></div>
+            <div class="time-unit"><strong>00</strong><span>Seconds</span></div>
+          </div>
+        </article>
+      </div>
+
+      <p class="timer-footer">Every moment with you is my favourite. ❤️</p>
+    </section>
+
+    <button class="surprise-button" id="surpriseButton" type="button">
+      Open My Heart 💌
+    </button>
+
+    <div id="surprise" role="status">
+      I LOVE YOU ❤️
+      <div style="font-size:16px">
+        In every language, in every universe, always.
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // Translations are intentionally repeated to fill the whole heart.
+    const lovePhrases = [
+      "I Love You", "Te Amo", "Je t'aime", "Ich liebe dich",
+      "Ti amo", "Eu te amo", "Seni seviyorum", "Я тебя люблю",
+      "愛してる", "사랑해", "मैं तुमसे प्यार करती हूँ",
+      "मैं तुमसे प्यार करता हूँ", "ನಾನು ನಿನ್ನನ್ನು ಪ್ರೀತಿಸುತ್ತೇನೆ",
+      "நான் உன்னை காதலிக்கிறேன்", "నేను నిన్ను ప్రేమిస్తున్నాను",
+      "હું તને પ્રેમ કરું છું", "আমি তোমাকে ভালোবাসি", "أحبك",
+      "Σ' αγαπώ", "Ik hou van jou", "Jag älskar dig", "Kocham cię",
+      "Miluji tě", "Jeg elsker dig", "Mahal kita", "Nakupenda",
+      "Mi amas vin", "Volim te", "T'estimo", "Te iubesc",
+      "Szeretlek", "Ami tomake bhalobashi", "Te quiero",
+      "Minä rakastan sinua", "Ek het jou lief", "Ngo oi nei",
+      "Phom rak khun", "Aishiteru"
+    ];
+
+    const canvas = document.getElementById("loveHeart");
+    const ctx = canvas.getContext("2d");
+    const W = canvas.width;
+    const H = canvas.height;
+    const phraseBoxes = [];
+    let hoveredPhrase = -1;
+    let pulse = 0;
+
+    // Standard implicit heart equation, used as a clipping mask.
+    function heartPath() {
+      ctx.beginPath();
+      const scaleX = 350;
+      const scaleY = 310;
+      const centerX = W / 2;
+      const centerY = H / 2 + 8;
+
+      for (let i = 0; i <= 720; i++) {
+        const t = (Math.PI * 2 * i) / 720;
+        const x = 16 * Math.pow(Math.sin(t), 3);
+        const y = 13 * Math.cos(t)
+                - 5 * Math.cos(2 * t)
+                - 2 * Math.cos(3 * t)
+                - Math.cos(4 * t);
+
+        const px = centerX + (x / 17) * scaleX;
+        const py = centerY - (y / 18) * scaleY;
+
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.closePath();
+    }
+
+    function drawHeart() {
+      ctx.clearRect(0, 0, W, H);
+      phraseBoxes.length = 0;
+
+      const centerX = W / 2;
+      const centerY = H / 2 + 8;
+
+      // Clip all phrases to the exact heart shape. This fills the interior
+      // while keeping the outside edge clean and mathematically smooth.
+      heartPath();
+      ctx.save();
+      ctx.clip();
+
+      // Soft pink glow behind the words, still clipped inside the heart.
+      const glow = ctx.createRadialGradient(centerX, centerY, 25, centerX, centerY, 360);
+      glow.addColorStop(0, "rgba(255, 75, 145, 0.17)");
+      glow.addColorStop(1, "rgba(255, 75, 145, 0)");
+      ctx.fillStyle = glow;
+      ctx.fillRect(0, 0, W, H);
+
+      const fontSize = 17;
+      const rowHeight = 34;
+      ctx.font = `600 ${fontSize}px "Segoe UI", "Noto Sans", sans-serif`;
+      ctx.textBaseline = "middle";
+
+      let phraseIndex = 0;
+      let boxIndex = 0;
+
+      // Repeating lines of translations cover the whole clipped heart.
+      for (let y = 92; y <= 604; y += rowHeight) {
+        let x = 55 - ((Math.floor(y / rowHeight) % 2) * 52);
+
+        while (x < W - 40) {
+          const phrase = lovePhrases[phraseIndex % lovePhrases.length];
+          const text = phrase + "  ♥  ";
+          const width = ctx.measureText(text).width;
+
+          if (boxIndex === hoveredPhrase) {
+            ctx.save();
+            ctx.shadowColor = "#ffffff";
+            ctx.shadowBlur = 22;
+            ctx.fillStyle = "#ffffff";
+            ctx.font = `700 ${fontSize + 3}px "Segoe UI", "Noto Sans", sans-serif`;
+            ctx.fillText(text, x, y);
+            ctx.restore();
+          } else {
+            ctx.save();
+            ctx.shadowColor = "#ff4b91";
+            ctx.shadowBlur = 8;
+            const hue = 330 + ((phraseIndex * 7) % 22);
+            ctx.fillStyle = `hsl(${hue}, 100%, ${76 + (phraseIndex % 3) * 3}%)`;
+            ctx.fillText(text, x, y);
+            ctx.restore();
+          }
+
+          phraseBoxes.push({ x, y: y - 17, width, height: 34, index: boxIndex });
+          x += width + 7;
+          phraseIndex++;
+          boxIndex++;
+        }
+      }
+
+      ctx.restore();
+
+      // Clean, continuous glowing outline around the heart.
+      heartPath();
+      ctx.save();
+      ctx.lineJoin = "round";
+      ctx.lineCap = "round";
+      ctx.shadowColor = "#ff2f83";
+      ctx.shadowBlur = 25;
+      ctx.strokeStyle = `rgba(255, 105, 165, ${0.8 + Math.sin(pulse) * 0.15})`;
+      ctx.lineWidth = 5;
+      ctx.stroke();
+      ctx.shadowBlur = 8;
+      ctx.strokeStyle = "rgba(255, 210, 229, 0.85)";
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+      ctx.restore();
+
+      pulse += 0.035;
+    }
+
+    function pointerPosition(event) {
+      const rect = canvas.getBoundingClientRect();
+      return {
+        x: (event.clientX - rect.left) * (W / rect.width),
+        y: (event.clientY - rect.top) * (H / rect.height)
+      };
+    }
+
+    function updateHover(event) {
+      const point = pointerPosition(event);
+      const found = phraseBoxes.find(box =>
+        point.x >= box.x && point.x <= box.x + box.width &&
+        point.y >= box.y && point.y <= box.y + box.height
+      );
+
+      const next = found ? found.index : -1;
+      if (next !== hoveredPhrase) {
+        hoveredPhrase = next;
+        canvas.style.cursor = found ? "pointer" : "default";
+        drawHeart();
+      }
+    }
+
+    canvas.addEventListener("pointermove", updateHover);
+    canvas.addEventListener("pointerleave", () => {
+      hoveredPhrase = -1;
+      canvas.style.cursor = "default";
+      drawHeart();
+    });
+
+    // Draw once, then gently pulse the outline.
+    drawHeart();
+    setInterval(drawHeart, 50);
+
+    // Live relationship timers. Dates are interpreted in the viewer's
+    // local timezone at midnight on the stated calendar date.
+    const firstMet = new Date(2025, 10, 20, 0, 0, 0);
+    const startedDating = new Date(2026, 9, 1, 0, 0, 0);
+
+    function updateTimer(elementId, startDate) {
+      const now = new Date();
+      const difference = Math.max(0, now.getTime() - startDate.getTime());
+
+      const days = Math.floor(difference / 86400000);
+      const hours = Math.floor((difference / 3600000) % 24);
+      const minutes = Math.floor((difference / 60000) % 60);
+      const seconds = Math.floor((difference / 1000) % 60);
+
+      const values = [
+        String(days),
+        String(hours).padStart(2, "0"),
+        String(minutes).padStart(2, "0"),
+        String(seconds).padStart(2, "0")
+      ];
+
+      const timer = document.getElementById(elementId);
+      timer.querySelectorAll(".time-unit strong").forEach((number, index) => {
+        number.textContent = values[index];
+      });
+    }
+
+    function updateBothTimers() {
+      updateTimer("meetingTimer", firstMet);
+      updateTimer("datingTimer", startedDating);
+    }
+
+    updateBothTimers();
+    setInterval(updateBothTimers, 1000);
+
+    // Floating background hearts.
+    for (let i = 0; i < 22; i++) {
+      const particle = document.createElement("span");
+      particle.className = "particle";
+      particle.textContent = "♥";
+      particle.style.left = Math.random() * 100 + "vw";
+      particle.style.fontSize = (11 + Math.random() * 18) + "px";
+      particle.style.animationDuration = (7 + Math.random() * 8) + "s";
+      particle.style.animationDelay = (Math.random() * 8) + "s";
+      document.body.appendChild(particle);
+    }
+
+    // Surprise message button.
+    document.getElementById("surpriseButton").addEventListener("click", () => {
+      const surprise = document.getElementById("surprise");
+      surprise.style.display = "block";
+      surprise.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+  </script>
+</body>
+</html>
